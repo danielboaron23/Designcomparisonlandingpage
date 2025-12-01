@@ -1,11 +1,69 @@
+# דף נחיתה להשוואת עיצובים (Design Comparison Landing Page)
 
-  # Design Comparison Landing Page
+ברוכים הבאים לפרויקט דף הנחיתה! פרויקט זה מבוסס על עיצוב מ-Figma ומטרתו לתרגל בניית ממשקי משתמש מודרניים באמצעות React ו-Vite.
 
-  This is a code bundle for Design Comparison Landing Page. The original project is available at https://www.figma.com/design/ceV3jqMlYJTd5bJM7NbmGD/Design-Comparison-Landing-Page.
+העיצוב המקורי זמין כאן: [Figma Design](https://www.figma.com/design/ceV3jqMlYJTd5bJM7NbmGD/Design-Comparison-Landing-Page)
 
-  ## Running the code
+## 🛠️ טכנולוגיות וכלים
 
-  Run `npm i` to install the dependencies.
+הפרויקט משתמש בטכנולוגיות הבאות:
+- **React** - ספריית JavaScript לבניית ממשקי משתמש.
+- **Vite** - כלי לבנייה והרצת סביבת פיתוח מהירה.
+- **Tailwind CSS** - לעיצוב הרכיבים.
+- **Radix UI / shadcn/ui** - רכיבי UI נגישים ומעוצבים.
+- **Lucide React** - לאייקונים.
 
-  Run `npm run dev` to start the development server.
-  
+## 🚀 איך מתחילים?
+
+עקבו אחר השלבים הבאים כדי להוריד את הפרויקט ולהריץ אותו במחשב שלכם:
+
+### דרישות קדם
+וודאו שמותקן אצלכם במחשב:
+1. **Node.js** (גרסה 18 ומעלה מומלצת).
+2. **Git**.
+
+### 1. הורדת הפרויקט (Clone)
+פתחו את הטרמינל (Terminal) או את ה-Command Prompt והריצו את הפקודה הבאה כדי להוריד את הפרויקט אליכם למחשב:
+
+```bash
+git clone https://github.com/danielboaron23/Designcomparisonlandingpage.git
+```
+
+לאחר מכן, היכנסו לתיקיית הפרויקט:
+
+```bash
+cd Designcomparisonlandingpage
+```
+
+### 2. התקנת תלויות (Install Dependencies)
+לפני שניתן להריץ את הפרויקט, יש להתקין את כל הספריות והחבילות הנדרשות. הריצו את הפקודה:
+
+```bash
+npm install
+```
+(או בקיצור `npm i`)
+
+### 3. הרצת שרת הפיתוח (Run Development Server)
+כדי לראות את האתר בדפדפן ולעבוד עליו, הריצו את הפקודה:
+
+```bash
+npm run dev
+```
+
+לאחר שהשרת יעלה, תוכלו לראות בטרמינל כתובת (בדרך כלל `http://localhost:3000` או דומה). לחצו עליה או העתיקו אותה לדפדפן.
+
+## 📂 מבנה הפרויקט
+
+- `src/` - מכיל את כל קוד המקור של האפליקציה.
+  - `components/` - רכיבי ה-React (כפתורים, תפריטים, וכו').
+  - `styles/` - קבצי עיצוב (CSS).
+  - `App.tsx` - הרכיב הראשי של האפליקציה.
+- `public/` - קבצים סטטיים (תמונות וכו').
+
+## 📝 משימות לביצוע
+
+1. עברו על העיצוב ב-Figma.
+2. זהו את הרכיבים השונים בקוד.
+3. נסו לשנות טקסטים או צבעים כדי לראות איך זה משפיע על האתר.
+
+בהצלחה! 🎉
