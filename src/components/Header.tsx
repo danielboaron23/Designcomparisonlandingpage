@@ -95,6 +95,10 @@ interface HeaderProps {
 }
 
 export function Header({ onFilterChange }: HeaderProps) {
+  const [isSticky, setIsSticky] = useState(false);
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  const [placeholderHeight, setPlaceholderHeight] = useState(0);
+
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [filters, setFilters] = useState({
     amount: null as string | null,
@@ -102,6 +106,29 @@ export function Header({ onFilterChange }: HeaderProps) {
     term: null as string | null,
     apr: null as string | null
   });
+
+  useEffect(() => {
+      const updateHeight = () => {
+          if (placeholderRef.current && !isSticky) {
+              setPlaceholderHeight(placeholderRef.current.offsetHeight);
+          }
+      };
+      updateHeight();
+      window.addEventListener('resize', updateHeight);
+      
+      const handleScroll = () => {
+          if (placeholderRef.current) {
+              const rect = placeholderRef.current.getBoundingClientRect();
+              setIsSticky(rect.top <= 0);
+          }
+      };
+      window.addEventListener('scroll', handleScroll);
+      
+      return () => {
+          window.removeEventListener('resize', updateHeight);
+          window.removeEventListener('scroll', handleScroll);
+      };
+  }, [isSticky]);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -197,75 +224,89 @@ export function Header({ onFilterChange }: HeaderProps) {
             </p>
 
             {/* Filter Bar */}
-            <div className="bg-white shadow-[0px_0px_12px_rgba(0,0,0,0.15)] rounded-lg p-5 relative z-20">
-                <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                        <svg width="14" height="15" viewBox="0 0 14 15" fill="none">
-                            <path d={svgPaths.p1b636280} fill="#191919"/>
-                            <path d={svgPaths.p8fb5f80} fill="#191919"/>
-                            <path d={svgPaths.p220929c0} fill="#191919"/>
-                        </svg>
-                        <span className="text-[18px] font-semibold text-[#191919]">Filter Results</span>
-                        <span className="text-[14px] text-[#191919]">
-                            {activeCount > 0 ? `(${activeCount} filters active)` : '(6 Results)'}
-                        </span>
-                    </div>
-                    <button 
-                        onClick={handleReset}
-                        className={`flex items-center gap-2 text-[14px] underline transition-colors ${
-                            activeCount > 0 ? 'text-[#106197] font-semibold' : 'text-[#787878]'
-                        }`}
-                    >
-                        Reset all
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`rotate-180 transition-opacity ${activeCount > 0 ? 'opacity-100' : 'opacity-50'}`}>
-                           <path fillRule="evenodd" clipRule="evenodd" d={svgPaths.p22e43900} fill="currentColor"/>
-                        </svg>
-                    </button>
-                </div>
+            <div 
+                ref={placeholderRef}
+                style={{ height: isSticky ? placeholderHeight : 'auto' }}
+                className="relative z-20"
+            >
+                <div className={`transition-all duration-300 ease-in-out ${
+                    isSticky 
+                    ? 'fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50 py-4 border-b border-[#D6D6D6]' 
+                    : 'bg-white shadow-[0px_0px_12px_rgba(0,0,0,0.15)] rounded-lg p-5'
+                }`}>
+                    <div className={isSticky ? 'max-w-[1440px] mx-auto px-4 xl:px-[112px]' : ''}>
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center gap-3">
+                                <svg width="14" height="15" viewBox="0 0 14 15" fill="none">
+                                    <path d={svgPaths.p1b636280} fill="#191919"/>
+                                    <path d={svgPaths.p8fb5f80} fill="#191919"/>
+                                    <path d={svgPaths.p220929c0} fill="#191919"/>
+                                </svg>
+                                <span className="text-[18px] font-semibold text-[#191919]">Filter Results</span>
+                                <span className="text-[14px] text-[#191919]">
+                                    {activeCount > 0 ? `(${activeCount} filters active)` : '(6 Results)'}
+                                </span>
+                            </div>
+                            <button 
+                                onClick={handleReset}
+                                className={`flex items-center gap-2 text-[14px] underline transition-colors ${
+                                    activeCount > 0 ? 'text-[#106197] font-semibold' : 'text-[#787878]'
+                                }`}
+                            >
+                                Reset all
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`rotate-180 transition-opacity ${activeCount > 0 ? 'opacity-100' : 'opacity-50'}`}>
+                                <path fillRule="evenodd" clipRule="evenodd" d={svgPaths.p22e43900} fill="currentColor"/>
+                                </svg>
+                            </button>
+                        </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
-                    <FilterDropdown 
-                        id="amount"
-                        label="Loan Amount"
-                        icon={DollarSign}
-                        value={filters.amount}
-                        options={['$1,000 - $4,999', '$5,000 - $9,999', '$10,000 - $19,999', '$20,000 - $49,999', '$50,000+']}
-                        isOpen={openDropdown === 'amount'}
-                        onToggle={toggleDropdown}
-                        onSelect={handleSelect}
-                    />
-                    <FilterDropdown 
-                        id="credit"
-                        label="Credit Score"
-                        icon={CreditCard}
-                        value={filters.credit}
-                        options={['Excellent (720+)', 'Good (690-719)', 'Fair (630-689)', 'Poor (<629)']}
-                        isOpen={openDropdown === 'credit'}
-                        onToggle={toggleDropdown}
-                        onSelect={handleSelect}
-                    />
-                    <FilterDropdown 
-                        id="term"
-                        label="Loan Term"
-                        icon={Calendar}
-                        value={filters.term}
-                        options={['12 - 24 Months', '24 - 48 Months', '48 - 60 Months', '60+ Months']}
-                        isOpen={openDropdown === 'term'}
-                        onToggle={toggleDropdown}
-                        onSelect={handleSelect}
-                    />
-                    <FilterDropdown 
-                        id="apr"
-                        label="APR Range"
-                        icon={Percent}
-                        value={filters.apr}
-                        options={['Below 7%', '7% - 15%', '15% - 25%', 'Above 25%']}
-                        isOpen={openDropdown === 'apr'}
-                        onToggle={toggleDropdown}
-                        onSelect={handleSelect}
-                    />
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+                            <FilterDropdown 
+                                id="amount"
+                                label="Loan Amount"
+                                icon={DollarSign}
+                                value={filters.amount}
+                                options={['$1,000 - $4,999', '$5,000 - $9,999', '$10,000 - $19,999', '$20,000 - $49,999', '$50,000+']}
+                                isOpen={openDropdown === 'amount'}
+                                onToggle={toggleDropdown}
+                                onSelect={handleSelect}
+                            />
+                            <FilterDropdown 
+                                id="credit"
+                                label="Credit Score"
+                                icon={CreditCard}
+                                value={filters.credit}
+                                options={['Excellent (720+)', 'Good (690-719)', 'Fair (630-689)', 'Poor (<629)']}
+                                isOpen={openDropdown === 'credit'}
+                                onToggle={toggleDropdown}
+                                onSelect={handleSelect}
+                            />
+                            <FilterDropdown 
+                                id="term"
+                                label="Loan Term"
+                                icon={Calendar}
+                                value={filters.term}
+                                options={['12 - 24 Months', '24 - 48 Months', '48 - 60 Months', '60+ Months']}
+                                isOpen={openDropdown === 'term'}
+                                onToggle={toggleDropdown}
+                                onSelect={handleSelect}
+                            />
+                            <FilterDropdown 
+                                id="apr"
+                                label="APR Range"
+                                icon={Percent}
+                                value={filters.apr}
+                                options={['Below 7%', '7% - 15%', '15% - 25%', 'Above 25%']}
+                                isOpen={openDropdown === 'apr'}
+                                onToggle={toggleDropdown}
+                                onSelect={handleSelect}
+                            />
+                        </div>
+                        <p className={`text-[12px] text-[#4C4C4C] transition-all duration-300 ${
+                            isSticky ? 'h-0 opacity-0 overflow-hidden m-0' : 'h-auto opacity-100'
+                        }`}>Select filters to see your personalized rates</p>
+                    </div>
                 </div>
-                <p className="text-[12px] text-[#4C4C4C]">Select filters to see your personalized rates</p>
             </div>
         </div>
       </div>
