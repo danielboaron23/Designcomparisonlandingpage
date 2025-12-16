@@ -17,6 +17,41 @@ export default function App() {
     apr: null
   });
 
+  const handleShowRelevantOffers = (amount: number, termYears: number, apr: number) => {
+    // 1. Map Amount
+    let amountStr = '';
+    if (amount >= 1000 && amount <= 4999) amountStr = '$1,000 - $4,999';
+    else if (amount >= 5000 && amount <= 9999) amountStr = '$5,000 - $9,999';
+    else if (amount >= 10000 && amount <= 19999) amountStr = '$10,000 - $19,999';
+    else if (amount >= 20000 && amount <= 49999) amountStr = '$20,000 - $49,999';
+    else if (amount >= 50000) amountStr = '$50,000+';
+
+    // 2. Map Term (Months)
+    const months = termYears * 12;
+    let termStr = '';
+    if (months >= 12 && months <= 24) termStr = '12 - 24 Months';
+    else if (months > 24 && months <= 48) termStr = '24 - 48 Months';
+    else if (months > 48 && months <= 60) termStr = '48 - 60 Months';
+    else if (months > 60) termStr = '60+ Months';
+
+    // 3. Map APR
+    let aprStr = '';
+    if (apr < 7) aprStr = 'Below 7%';
+    else if (apr >= 7 && apr <= 15) aprStr = '7% - 15%';
+    else if (apr > 15 && apr <= 25) aprStr = '15% - 25%';
+    else if (apr > 25) aprStr = 'Above 25%';
+
+    setFilters({
+      amount: amountStr || null,
+      credit: null, // Keep existing or reset? Plan implies showing relevant offers, maybe keeping credit is safer, but spec said "reset" isn't explicitly mentioned so we'll just set these fields.
+      term: termStr || null,
+      apr: aprStr || null
+    });
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-[#EEEEEE] font-['Hurme_Geometric_Sans_3',sans-serif]">
       <Header onFilterChange={setFilters} />
@@ -28,7 +63,7 @@ export default function App() {
              <LenderList filters={filters} />
              
              {/* Calculator */}
-             <Calculator />
+             <Calculator onShowRelevantOffers={handleShowRelevantOffers} />
         </div>
 
         {/* Right Sidebar */}

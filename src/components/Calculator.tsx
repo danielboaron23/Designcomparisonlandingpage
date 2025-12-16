@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import svgPaths from '../imports/svg-itsl6riiej';
 
-export function Calculator() {
+export function Calculator({ onShowRelevantOffers }: { onShowRelevantOffers?: (amount: number, termYears: number, apr: number) => void }) {
   // State
   const [balance, setBalance] = useState(10000);
   const [currentPayment, setCurrentPayment] = useState(200);
@@ -332,7 +332,10 @@ export function Calculator() {
                          <p className="text-[14px] text-[#4C4C4C]">Based on your info, you could qualify for a reduced interest option</p>
                      </div>
                  </div>
-                 <button className="flex items-center gap-1 text-[#09553D] font-semibold text-[16px] hover:underline">
+                 <button 
+                     onClick={() => onShowRelevantOffers?.(balance, newTermYears, newRate)}
+                     className="flex items-center gap-1 text-[#09553D] font-semibold text-[16px] hover:underline"
+                 >
                      View Lower Offers
                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="rotate-180">
                         <path d={svgPaths.p26a0900} fill="#09553D"/>
